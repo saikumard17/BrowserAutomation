@@ -17,8 +17,8 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
 
         while (true) {
-            Thread.sleep(5*60*1000);
-            System.out.println("Resume got started");
+
+            System.out.println("Resume update get started");
             ChromeOptions options = new ChromeOptions();
             // The standard way for modern Chrome versions
             options.addArguments("--headless"); // Use the new headless engine
@@ -42,11 +42,12 @@ public class Main {
 
             NaukariService naukariService = new NaukariService();
             naukariService.login(driver);
-            Thread.sleep(2 * 1000);
+            Thread.sleep(4 * 1000);
             naukariService.refresh(driver);
             Thread.sleep(2 * 1000);
             driver.close();
             System.out.println("Resume got updated");
+            Thread.sleep(10*60*1000);
         }
 
 
